@@ -1,403 +1,1660 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>קפה הדובדבן | בית קפה בשכונה</title>
-<style>
-:root {
-  --cream: #faf6ef;
-  --paper: #ffffff;
-  --brown: #3d2519;
-  --accent: #8a4a1c;
-  --muted: #5e4d42;
-  --line: #e3d6c6;
-  --serif: Georgia, 'David Libre', 'Times New Roman', serif;
-  --sans: system-ui, 'Segoe UI', Arial, sans-serif;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: var(--sans);
-  background: var(--cream);
-  color: var(--brown);
-  line-height: 1.7;
-  overflow-x: hidden;
-}
-svg { max-width: 100%; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="מסעדת אלמא - חוויה קולינרית ים תיכונית בלב תל אביב. תפריט עונתי, חומרי גלם מקומיים, ואווירה חמה.">
+  <title>מסעדת אלמא | חוויה קולינרית ים תיכונית</title>
+  <style>
+    :root {
+      --burgundy: #7b2d3e;
+      --burgundy-dark: #5a1f2d;
+      --gold: #c9a86b;
+      --gold-light: #e8d5a8;
+      --cream: #faf7f2;
+      --charcoal: #2d2d2d;
+      --charcoal-light: #4a4a4a;
+      --white: #ffffff;
+      --shadow-soft: 0 4px 24px rgba(45, 45, 45, 0.08);
+      --shadow-medium: 0 8px 32px rgba(45, 45, 45, 0.12);
+      --radius: 12px;
+      --transition: 0.3s ease;
+      --container: 1200px;
+    }
 
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--cream);
-  border-bottom: 1px solid var(--line);
-}
-.header-inner {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 8px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 56px;
-}
-.logo {
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: bold;
-  text-decoration: none;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-.menu-toggle {
-  width: 44px;
-  height: 44px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  cursor: pointer;
-  color: var(--brown);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.site-nav {
-  display: none;
-  flex-direction: column;
-  gap: 4px;
-  padding: 8px 20px 16px;
-  background: var(--cream);
-}
-.site-nav.open { display: flex; }
-.site-nav a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  text-decoration: none;
-  font-size: 17px;
-  padding: 0 12px;
-  border-radius: 8px;
-}
-.site-nav a:hover { background: var(--line); }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 12px 20px;
-  border-radius: 999px;
-  font-size: 17px;
-  font-weight: bold;
-  text-decoration: none;
-  border: 2px solid var(--accent);
-  cursor: pointer;
-  font-family: var(--sans);
-}
-.btn-primary { background: var(--accent); color: #ffffff; }
-.btn-outline { background: var(--paper); color: var(--brown); border-color: var(--brown); }
+    html { scroll-behavior: smooth; }
 
-.hero {
-  background: linear-gradient(160deg, #f3e4d2 0%, #faf6ef 70%);
-  padding: 48px 20px 56px;
-}
-.hero-inner {
-  max-width: 1080px;
-  margin: 0 auto;
-  display: grid;
-  gap: 32px;
-  align-items: center;
-}
-.hero h1 {
-  font-family: var(--serif);
-  font-size: 40px;
-  line-height: 1.25;
-  margin-bottom: 16px;
-}
-.hero p { font-size: 18px; color: var(--muted); margin-bottom: 24px; max-width: 520px; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero-art {
-  width: 100%;
-  max-width: 300px;
-  margin: 0 auto;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  background: var(--paper);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+    body {
+      font-family: system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--charcoal);
+      background: var(--cream);
+      -webkit-font-smoothing: antialiased;
+    }
 
-section { padding: 56px 20px; }
-.section-inner { max-width: 1080px; margin: 0 auto; }
-.section-title {
-  font-family: var(--serif);
-  font-size: 30px;
-  margin-bottom: 8px;
-}
-.section-lead { color: var(--muted); margin-bottom: 28px; }
+    h1, h2, h3, h4 {
+      font-family: Georgia, 'David Libre', 'Times New Roman', serif;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--charcoal);
+    }
 
-.menu-grid { display: grid; gap: 16px; }
-.menu-card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 20px;
-  display: grid;
-  gap: 8px;
-}
-.menu-card h3 {
-  font-family: var(--serif);
-  font-size: 20px;
-}
-.menu-card p { color: var(--muted); font-size: 15px; }
-.price { font-weight: bold; color: var(--accent); font-size: 17px; }
+    a { color: inherit; text-decoration: none; }
 
-.about { background: var(--paper); }
-.about-grid { display: grid; gap: 28px; }
-.about p { margin-bottom: 14px; }
-.facts { display: grid; gap: 20px; }
-.fact {
-  border-right: 4px solid var(--accent);
-  padding: 4px 16px;
-}
-.fact strong { display: block; }
+    img { max-width: 100%; height: auto; display: block; }
 
-.hours-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-}
-.hours-table td {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--line);
-  min-height: 44px;
-}
-.hours-table tr:last-child td { border-bottom: none; }
-.hours-table td:last-child { text-align: left; }
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-.contact-grid { display: grid; gap: 24px; }
-.contact-box {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 24px;
-}
-.contact-box h3 { font-family: var(--serif); font-size: 22px; margin-bottom: 8px; }
-.contact-box p + p { margin-top: 6px; }
-.contact-box a {
-  color: var(--accent);
-  font-weight: bold;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  word-break: break-all;
-}
-form { display: grid; gap: 12px; }
-label { font-size: 15px; font-weight: bold; }
-input, textarea {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  font: inherit;
-  background: var(--cream);
-  color: var(--brown);
-}
-textarea { min-height: 100px; resize: vertical; }
-.form-note { color: var(--muted); font-size: 15px; min-height: 24px; }
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(123, 45, 62, 0.1);
+      transition: var(--transition);
+    }
 
-footer {
-  background: var(--brown);
-  color: #f7eee4;
-  padding: 28px 20px;
-  text-align: center;
-  font-size: 15px;
-}
+    .site-header.scrolled {
+      box-shadow: var(--shadow-soft);
+    }
 
-@media (min-width: 760px) {
-  .menu-toggle { display: none; }
-  .site-nav {
-    display: flex;
-    flex-direction: row;
-    background: none;
-    padding: 0;
-    gap: 4px;
-  }
-  .site-nav a { min-height: 44px; }
-  .hero-inner { grid-template-columns: 1.1fr 0.9fr; }
-  .hero h1 { font-size: 52px; }
-  .hero-art { max-width: 380px; }
-  .menu-grid { grid-template-columns: repeat(3, 1fr); }
-  .about-grid { grid-template-columns: 1.2fr 0.8fr; align-items: start; }
-  .contact-grid { grid-template-columns: 1fr 1fr; }
-}
-</style>
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .logo {
+      font-family: Georgia, 'David Libre', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .logo span { color: var(--gold); }
+
+    .nav-menu {
+      display: none;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-menu a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--charcoal-light);
+      padding: 8px 0;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: var(--transition);
+    }
+
+    .nav-menu a:hover { color: var(--burgundy); }
+    .nav-menu a:hover::after { transform: scaleX(1); }
+
+    .nav-menu a.cta-nav {
+      background: var(--burgundy);
+      color: var(--white);
+      padding: 10px 24px;
+      border-radius: var(--radius);
+    }
+
+    .nav-menu a.cta-nav::after { display: none; }
+    .nav-menu a.cta-nav:hover { background: var(--burgundy-dark); color: var(--white); }
+
+    .menu-toggle {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 28px;
+      height: 22px;
+      justify-content: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      height: 2px;
+      background: var(--charcoal);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .menu-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    @media (min-width: 768px) {
+      .menu-toggle { display: none; }
+      .nav-menu { display: flex; }
+    }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      position: fixed;
+      top: 0; right: -100%; width: 100%; max-width: 320px;
+      height: 100vh;
+      background: var(--white);
+      z-index: 1100;
+      padding: 100px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      transition: right 0.35s ease;
+      box-shadow: var(--shadow-medium);
+    }
+
+    .mobile-menu.open { right: 0; }
+
+    .mobile-menu a {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(123, 45, 62, 0.1);
+    }
+
+    .mobile-menu a.cta-nav {
+      background: var(--burgundy);
+      color: var(--white);
+      text-align: center;
+      border-radius: var(--radius);
+      border: none;
+      margin-top: 8px;
+    }
+
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 45, 45, 0.5);
+      z-index: 1050;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .mobile-overlay.open { opacity: 1; visibility: visible; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 72px;
+      background: linear-gradient(135deg, var(--cream) 0%, #f3efe8 100%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -20%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201, 168, 107, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%; left: -15%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(123, 45, 62, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(123, 45, 62, 0.1);
+      color: var(--burgundy);
+      padding: 10px 20px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      border: 1px solid rgba(123, 45, 62, 0.2);
+    }
+
+    .hero-badge svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--charcoal);
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--burgundy);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--charcoal-light);
+      margin-bottom: 32px;
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 32px;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 52px;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--burgundy);
+      color: var(--white);
+    }
+
+    .btn-primary:hover { background: var(--burgundy-dark); transform: translateY(-2px); box-shadow: var(--shadow-medium); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--charcoal);
+      border: 2px solid var(--gold);
+    }
+
+    .btn-secondary:hover { background: var(--gold); color: var(--white); border-color: var(--gold); }
+
+    .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(123, 45, 62, 0.15);
+    }
+
+    .stat-item { text-align: right; }
+
+    .stat-number {
+      font-family: Georgia, 'David Libre', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--charcoal-light);
+      margin-top: 4px;
+    }
+
+    /* Section Common */
+    .section { padding: 100px 0; }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 60px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 16px;
+    }
+
+    .section-header p {
+      font-size: 1.1rem;
+      color: var(--charcoal-light);
+      line-height: 1.7;
+    }
+
+    /* About */
+    .about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .about-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .about-image {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-medium);
+      aspect-ratio: 4/3;
+    }
+
+    .about-image img { width: 100%; height: 100%; object-fit: cover; }
+
+    .about-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(123, 45, 62, 0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .about-text h3 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: var(--burgundy);
+    }
+
+    .about-text p {
+      color: var(--charcoal-light);
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+
+    .about-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .feature-icon {
+      width: 48px; height: 48px;
+      background: rgba(123, 45, 62, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--burgundy);
+    }
+
+    .feature-icon svg { width: 22px; height: 22px; }
+
+    .feature-text h4 { font-size: 1rem; margin-bottom: 4px; }
+    .feature-text p { font-size: 0.85rem; color: var(--charcoal-light); margin: 0; }
+
+    /* Menu Highlights */
+    .menu { background: var(--cream); }
+
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .tab-btn {
+      padding: 10px 24px;
+      background: var(--white);
+      border: 1px solid rgba(123, 45, 62, 0.15);
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--charcoal-light);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: var(--white);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 600px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1000px) {
+      .menu-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .menu-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+    }
+
+    .menu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-medium); }
+
+    .menu-card-image {
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      background: #f0ebe3;
+    }
+
+    .menu-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+
+    .menu-card:hover .menu-card-image img { transform: scale(1.05); }
+
+    .menu-card-content { padding: 24px; }
+
+    .menu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .menu-card-title { font-size: 1.15rem; color: var(--charcoal); }
+
+    .menu-card-price {
+      font-family: Georgia, 'David Libre', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .menu-card-desc {
+      font-size: 0.9rem;
+      color: var(--charcoal-light);
+      line-height: 1.6;
+    }
+
+    .menu-cta { text-align: center; margin-top: 48px; }
+
+    /* Gallery */
+    .gallery { background: var(--white); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 280px);
+      }
+      .gallery-item:first-child { grid-column: 1 / 3; grid-row: 1 / 2; }
+      .gallery-item:nth-child(4) { grid-column: 2 / 3; grid-row: 2 / 3; }
+    }
+
+    @media (min-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 300px);
+      }
+      .gallery-item:first-child { grid-column: 1 / 3; grid-row: 1 / 3; }
+      .gallery-item:nth-child(2) { grid-column: 3 / 4; grid-row: 1 / 2; }
+      .gallery-item:nth-child(3) { grid-column: 3 / 4; grid-row: 2 / 3; }
+      .gallery-item:nth-child(4) { grid-column: 4 / 5; grid-row: 1 / 2; }
+      .gallery-item:nth-child(5) { grid-column: 4 / 5; grid-row: 2 / 3; }
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 1;
+    }
+
+    .gallery-item.large { aspect-ratio: 2/1; }
+
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+
+    .gallery-item:hover img { transform: scale(1.1); }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(45, 45, 45, 0.7) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-overlay span {
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    /* Testimonials */
+    .testimonials { background: var(--cream); }
+
+    .testimonials-slider {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .testimonials-slider { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      padding: 36px 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover { box-shadow: var(--shadow-medium); }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+      color: var(--gold);
+    }
+
+    .testimonial-stars svg { width: 18px; height: 18px; }
+
+    .testimonial-text {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--charcoal);
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--burgundy) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .author-name { font-weight: 600; color: var(--charcoal); }
+    .author-role { font-size: 0.85rem; color: var(--charcoal-light); }
+
+    /* Reservation */
+    .reservation { background: var(--burgundy); color: var(--white); }
+
+    .reservation .section-tag { color: var(--gold-light); }
+    .reservation .section-header h2 { color: var(--white); }
+    .reservation .section-header p { color: rgba(255, 255, 255, 0.8); }
+
+    .reservation-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .reservation-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .reservation-info h3 {
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .reservation-info p {
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .contact-icon svg { width: 20px; height: 20px; }
+
+    .contact-text strong { display: block; font-size: 1rem; margin-bottom: 2px; }
+    .contact-text span { font-size: 0.9rem; color: rgba(255, 255, 255, 0.7); }
+
+    .reservation-form {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 32px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 480px) {
+      .form-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gold-light);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--charcoal);
+      transition: var(--transition);
+      min-height: 48px;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 168, 107, 0.2);
+    }
+
+    .form-group textarea { min-height: 100px; resize: vertical; }
+
+    .form-submit { width: 100%; margin-top: 8px; }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.5);
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    /* Footer */
+    .footer { background: var(--charcoal); color: var(--white); padding: 80px 0 32px; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 600px) {
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1000px) {
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+    }
+
+    .footer-brand .logo { color: var(--white); margin-bottom: 16px; }
+    .footer-brand p { color: rgba(255, 255, 255, 0.6); line-height: 1.7; max-width: 300px; }
+
+    .footer-column h4 {
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+      font-family: Georgia, 'David Libre', serif;
+    }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+    .footer-links a { color: rgba(255, 255, 255, 0.7); transition: var(--transition); }
+    .footer-links a:hover { color: var(--gold); }
+
+    .social-links { display: flex; gap: 12px; margin-top: 20px; }
+
+    .social-link {
+      width: 40px; height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      transition: var(--transition);
+    }
+
+    .social-link:hover { background: var(--gold); color: var(--charcoal); }
+
+    .social-link svg { width: 18px; height: 18px; }
+
+    .footer-bottom {
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.85rem;
+    }
+
+    .footer-bottom-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+
+    .footer-bottom-links a { color: rgba(255, 255, 255, 0.5); transition: var(--transition); }
+    .footer-bottom-links a:hover { color: var(--gold); }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+  </style>
 </head>
 <body>
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="מסעדת אלמא - דף הבית">אלמ<span>ה</span></a>
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="logo" href="#top">קפה הדובדבן</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="siteNav">
-      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-  <nav class="site-nav" id="siteNav">
-    <a href="#menu">התפריט</a>
-    <a href="#about">הסיפור שלנו</a>
-    <a href="#hours">שעות פתיחה</a>
-    <a href="#contact">יצירת קשר</a>
-  </nav>
-</header>
+      <nav class="nav-menu" role="navigation" aria-label="תפריט ראשי">
+        <a href="#about">סיפורנו</a>
+        <a href="#menu">תפריט</a>
+        <a href="#gallery">גלריה</a>
+        <a href="#testimonials">ביקורות</a>
+        <a href="#reservation" class="cta-nav">הזמנת שולחן</a>
+      </nav>
 
-<main id="top">
-  <div class="hero">
-    <div class="hero-inner">
-      <div>
-        <h1>קפה טוב, בשכונה שלכם</h1>
-        <p>קלייה טרייה בכל בוקר, מאפים אפויים במקום ורגע של שקט בין הבית לעבודה. אתם מוזמנים לשבת איתנו.</p>
+      <button class="menu-toggle" aria-label="פתח תפריט" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-overlay" aria-hidden="true"></div>
+    <nav class="mobile-menu" id="mobile-menu" role="navigation" aria-label="תפריט נייד">
+      <a href="#about">סיפורנו</a>
+      <a href="#menu">תפריט</a>
+      <a href="#gallery">גלריה</a>
+      <a href="#testimonials">ביקורות</a>
+      <a href="#reservation" class="cta-nav">הזמנת שולחן</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge" aria-label="כשרות">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          כשר בהשגחת הרבנות תל אביב
+        </div>
+        <h1 id="hero-title">חוויה קולינרית <em>ים תיכונית</em> בלב תל אביב</h1>
+        <p>מסעדת אלמא מזמינה אתכם למסע טעמים אותנטי עם תפריט עונתי, חומרי גלם מקומיים טריים, ואווירה חמה שמרגישה כמו בית.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact">הזמנת שולחן</a>
-          <a class="btn btn-outline" href="#menu">לתפריט</a>
+          <a href="#reservation" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            הזמן שולחן עכשיו
+          </a>
+          <a href="#menu" class="btn btn-secondary">צפה בתפריט</a>
+        </div>
+        <div class="hero-stats" role="list" aria-label="נתונים על המסעדה">
+          <div class="stat-item" role="listitem">
+            <div class="stat-number">12+</div>
+            <div class="stat-label">שנות ניסיון</div>
+          </div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">מנות בתפריט</div>
+          </div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-number">4.8</div>
+            <div class="stat-label">דירוג גוגל</div>
+          </div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-number">200</div>
+            <div class="stat-label">מקומות ישיבה</div>
+          </div>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg width="220" height="220" viewBox="0 0 220 220">
-          <ellipse cx="110" cy="170" rx="80" ry="18" fill="#eadfd2"/>
-          <path d="M60 90 H150 V140 Q150 170 120 170 H90 Q60 170 60 140 Z" fill="#8a4a1c"/>
-          <path d="M150 105 Q178 105 178 125 Q178 145 150 145" fill="none" stroke="#8a4a1c" stroke-width="10"/>
-          <path d="M85 70 Q78 55 88 42" fill="none" stroke="#5e4d42" stroke-width="4" stroke-linecap="round"/>
-          <path d="M110 66 Q103 50 113 36" fill="none" stroke="#5e4d42" stroke-width="4" stroke-linecap="round"/>
-          <path d="M135 70 Q128 55 138 42" fill="none" stroke="#5e4d42" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-      </div>
-    </div>
-  </div>
-
-  <section id="menu">
-    <div class="section-inner">
-      <h2 class="section-title">התפריט שלנו</h2>
-      <p class="section-lead">קפה נקלה בבית הקלייה שלנו בכל בוקר, והמאפים נאפים כאן מדי יום.</p>
-      <div class="menu-grid">
-        <article class="menu-card">
-          <h3>אספרסו</h3>
-          <p>שוט כפול מתערובת הבית, עם גוף עגול ותווי שוקולד.</p>
-          <span class="price">₪ 12</span>
-        </article>
-        <article class="menu-card">
-          <h3>קפוצ'ינו</h3>
-          <p>אספרסו, חלב מוקצף בעדינות ושכבת קצף קטיפתית.</p>
-          <span class="price">₪ 16</span>
-        </article>
-        <article class="menu-card">
-          <h3>קר בריו</h3>
-          <p>קפה קר שהוכן לאט במשך 18 שעות, מוגש עם קרח וחלב שקדים.</p>
-          <span class="price">₪ 19</span>
-        </article>
-        <article class="menu-card">
-          <h3>שקשוקה בבית</h3>
-          <p>ביצים בעגבניות צלויות, פלפל ירוק, פטה ולחם מחמצת חם.</p>
-          <span class="price">₪ 42</span>
-        </article>
-        <article class="menu-card">
-          <h3>קרואסון חמאה</h3>
-          <p>שכבות דקות של חמאה, אפוי כל בוקר ומוגש חם.</p>
-          <span class="price">₪ 14</span>
-        </article>
-        <article class="menu-card">
-          <h3>עוגת גבינה</h3>
-          <p>מתכון ביתי עם תות טרי וקרם וניל, כמו של סבתא.</p>
-          <span class="price">₪ 24</span>
-        </article>
-      </div>
     </div>
   </section>
 
-  <section id="about" class="about">
-    <div class="section-inner about-grid">
-      <div>
-        <h2 class="section-title">הסיפור שלנו</h2>
-        <p>קפה הדובדבן נפתח בשנת 2014 על ידי רונית ואבי אלון, מתוך רצון לפתוח מקום שבו שכנים נפגשים בלי לתכנן. הקלייה שלנו נעשית בקטנים, ואנחנו בוחרים את הפולים ישירות ממגדלים קטנים.</p>
-        <p>התפריט משתנה עם העונות, והמטבח מכין הכול מאפס. אם משהו לא מוצא חן בעיניכם, תגידו לנו. זה הבית שלכם גם.</p>
+  <!-- About -->
+  <section id="about" class="section about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">הסיפור שלנו</span>
+        <h2 id="about-title">מסורת, תשוקה וחדשנות בצלחת אחת</h2>
+        <p>מאז 2012, מסעדת אלמא מביאה לשולחן את מיטב המטבח הים תיכוני עם פרשנות מודרנית וכבוד עמוק לחומרי הגלם.</p>
       </div>
-      <div class="facts">
-        <div class="fact"><strong>קלייה במקום</strong>מדי שבוע, בכמויות קטנות</div>
-        <div class="fact"><strong>מאפים טריים</strong>אופים כאן מהבוקר</div>
-        <div class="fact"><strong>אפשרויות טבעוניות</strong>חלב שקדים, שיבולת שועל וסויה</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="hours">
-    <div class="section-inner">
-      <h2 class="section-title">שעות פתיחה</h2>
-      <p class="section-lead">אנחנו פתוחים כל השבוע, ומחכים לכם.</p>
-      <table class="hours-table">
-        <tr><td>ראשון – חמישי</td><td>07:30 – 21:00</td></tr>
-        <tr><td>שישי</td><td>07:30 – 15:00</td></tr>
-        <tr><td>שבת</td><td>08:30 – 16:00</td></tr>
-      </table>
-    </div>
-  </section>
-
-  <section id="contact" class="about">
-    <div class="section-inner">
-      <h2 class="section-title">יצירת קשר והזמנת שולחן</h2>
-      <p class="section-lead">כתבו לנו ונחזור אליכם באותו יום.</p>
-      <div class="contact-grid">
-        <div class="contact-box">
-          <h3>פרטים</h3>
-          <p>רחוב הדקל 14, תל אביב</p>
-          <p>טלפון: <a href="tel:036000000">03-600-0000</a></p>
-          <p>מייל: <a href="mailto:hello@cafe-dobdevan.example">hello@cafe-dobdevan.example</a></p>
+      <div class="about-grid">
+        <div class="about-image">
+          <!-- Placeholder SVG for restaurant interior -->
+          <svg viewBox="0 0 800 600" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+            <rect width="800" height="600" fill="#f0ebe3"/>
+            <rect x="100" y="150" width="600" height="350" rx="8" fill="url(#grad1)"/>
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#e8d5a8" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#7b2d3e" stop-opacity="0.15"/>
+              </linearGradient>
+            </defs>
+            <circle cx="200" cy="250" r="60" fill="#c9a86b" opacity="0.2"/>
+            <circle cx="600" cy="400" r="80" fill="#7b2d3e" opacity="0.1"/>
+            <text x="400" y="320" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#7b2d3e" opacity="0.4">אלמא</text>
+            <text x="400" y="360" text-anchor="middle" font-family="system-ui" font-size="14" fill="#7b2d3e" opacity="0.3">תמונת אווירה של המסעדה</text>
+          </svg>
         </div>
-        <form id="bookingForm" class="contact-box">
-          <label for="name">שם מלא</label>
-          <input id="name" name="name" type="text" required>
-          <label for="guests">מספר סועדים</label>
-          <input id="guests" name="guests" type="number" min="1" max="20" value="2" required>
-          <label for="msg">הודעה (לא חובה)</label>
-          <textarea id="msg" name="msg"></textarea>
-          <button class="btn btn-primary" type="submit">שליחת בקשה</button>
-          <p class="form-note" id="formNote" role="status"></p>
+        <div class="about-text">
+          <h3>מטבח שמספר סיפור</h3>
+          <p>השף והבעלים, אורי לוי, גדל במטבח של סבתא ביפו העתיקה. שם למד שהסוד לאוכל טוב אינו בטכניקות מורכבות, אלא בחומרי גלם מעולים, סבלנות ואהבה.</p>
+          <p>היום, אחרי שנים של עבודה במסעדות מובילות באירופה, הוא חזר הביתה כדי ליצור מקום שבו המסורת פוגשת חדשנות — בלי לוותר על הנשמה.</p>
+          <div class="about-features">
+            <div class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </div>
+              <div class="feature-text">
+                <h4>חומרי גלם מקומיים</h4>
+                <p>ירקות, דגים ובשר מספקים ישראלים בלבד</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div class="feature-text">
+                <h4>תפריט עונתי</h4>
+                <p>מתעדכן 4 פעמים בשנה לפי עונות השנה</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </div>
+              <div class="feature-text">
+                <h4>אהבה בכל מנה</h4>
+                <p>בישול ביתי עם טכניקות מקצועיות</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Highlights -->
+  <section id="menu" class="section menu" aria-labelledby="menu-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">התפריט שלנו</span>
+        <h2 id="menu-title">טעמים שמדברים בעד עצמם</h2>
+        <p>מבחר מנות דגל שמייצגות את הפילוסופיה שלנו — פשטות מוקפדת, חומרי גלם מעולים, והרבה נשמה.</p>
+      </div>
+
+      <div class="menu-tabs" role="tablist" aria-label="קטגוריות תפריט">
+        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-starters" id="tab-starters">ראשונות</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-mains" id="tab-mains">עיקריות</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-desserts" id="tab-desserts">קינוחים</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-drinks" id="tab-drinks">שתייה</button>
+      </div>
+
+      <div class="menu-grid" role="tabpanel" id="panel-starters" aria-labelledby="tab-starters">
+        <article class="menu-card">
+          <div class="menu-card-image">
+            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+              <rect width="400" height="250" fill="#f0ebe3"/>
+              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
+              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
+              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">קרפצ'יו סלק</text>
+            </svg>
+          </div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">קרפצ'יו סלק צלוי</h3>
+              <span class="menu-card-price">48 ₪</span>
+            </div>
+            <p class="menu-card-desc">פרוסות דקיקות של סלק צלוי, גבינת עזים רכה, אגוזי מלך קלויים, רוקט וויניגרט רימונים</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-image">
+            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+              <rect width="400" height="250" fill="#f0ebe3"/>
+              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
+              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
+              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">חומוס מסבחה</text>
+            </svg>
+          </div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">חומוס מסבחה ביתי</h3>
+              <span class="menu-card-price">42 ₪</span>
+            </div>
+            <p class="menu-card-desc">גרגירי חומוס חמים בטחינה גולמית, שמן זית, פטרוזיליה, פפריקה מעושנת, מוגש עם פיתות טריות</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-image">
+            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+              <rect width="400" height="250" fill="#f0ebe3"/>
+              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
+              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
+              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">סלט עגבניות</text>
+            </svg>
+          </div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">סלט עגבניות שרי צבעוניות</h3>
+              <span class="menu-card-price">52 ₪</span>
+            </div>
+            <p class="menu-card-desc">עגבניות שרי במגוון צבעים, בצל סגול, זיתי קלמטה, גבינת פטה, בזיליקום ושמן זית כתית מעולה</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="menu-grid" role="tabpanel" id="panel-mains" aria-labelledby="tab-mains" hidden>
+        <article class="menu-card">
+          <div class="menu-card-image">
+            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+              <rect width="400" height="250" fill="#f0ebe3"/>
+              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
+              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
+              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">דג שלם</text>
+            </svg>
+          </div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">דג ים שלם צלוי</h3>
+              <span class="menu-card-price">145 ₪</span>
+            </div>
+            <p class="menu-card-desc">דג טרי מהים התיכון, עשבי תיבול, לימון כבוש, שמן זית, מוגש עם תפוחי אדמה מדורה וסלט עשבים</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-image">
+            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+              <rect width="400" height="250" fill="#f0ebe3"/>
+              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
+              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
+              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">צלעות טלה</text>
+            </svg>
+          </div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">צלעות טלה על הגריל</h3>
+              <span class="menu-card-price">168 ₪</span>
+            </div>
+            <p class="menu-card-desc">צלעות טלה צעיר, מרינדת רוזמרין ושום, ירקות שורש צלויים, רוטב יין אדום ורימונים</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-image">
+            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+              <rect width="400" height="250" fill="#f0ebe3"/>
+              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
+              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
+              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">ריזוטו פטריות</text>
+            </svg>
+          </div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">ריזוטו פטריות יער</h3>
+              <span class="menu-card-price">98 ₪</span>
+            </div>
+            <p class="menu-card-desc">אורז ארבוריו, פטריות שיטאקי ופורטובלו, יין לבן, פרמזן מיושן, כמהין ושמן עירית</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="menu-grid" role="tabpanel" id="panel-desserts" aria-labelledby="tab-desserts" hidden>
+        <article class="menu-card">
+          <div class="menu-card-image">
+            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+              <rect width="400" height="250" fill="#f0ebe3"/>
+              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
+              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
+              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">מלבי</text>
+            </svg>
+          </div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">מלבי מסורתי</h3>
+              <span class="menu-card-price">38 ₪</span>
+            </div>
+            <p class="menu-card-desc">קרם חלב וסחלב, סירופ ורדים, פיסטוקים קלויים, קוקוס קלוי ופירות יער טריים</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-image">
+            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+              <rect width="400" height="250" fill="#f0ebe3"/>
+              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
+              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
+              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">טארט שוקולד</text>
+            </svg>
+          </div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">טארט שוקולד מריר 70%</h3>
+              <span class="menu-card-price">44 ₪</span>
+            </div>
+            <p class="menu-card-desc">בצק פריך שקדים, גנאש שוקולד ולרונה, מלח ים אטלנטי, גלידת וניל בורבון</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-image">
+            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+              <rect width="400" height="250" fill="#f0ebe3"/>
+              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
+              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
+              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">כנאפה</text>
+            </svg>
+          </div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">כנאפה גבינת עזים</h3>
+              <span class="menu-card-price">46 ₪</span>
+            </div>
+            <p class="menu-card-desc">שערות קדאיף פריכות, גבינת עזים רכה, סירופ מי ורדים, פיסטוק חלבי וגלידת מסטיקא</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="menu-grid" role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks" hidden>
+        <article class="menu-card">
+          <div class="menu-card-image">
+            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+              <rect width="400" height="250" fill="#f0ebe3"/>
+              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
+              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
+              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">יין אדום</text>
+            </svg>
+          </div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">יין אדום - כרמל סינגל ויניארד</h3>
+              <span class="menu-card-price">180 ₪ / 42 ₪ לכוס</span>
+            </div>
+            <p class="menu-card-desc">קברנה סוביניון, הרי יהודה, גוף מלא, ארומות פרי שחור ותבלינים</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-image">
+            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+              <rect width="400" height="250" fill="#f0ebe3"/>
+              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
+              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
+              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">קוקטייל הבית</text>
+            </svg>
+          </div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">קוקטייל "אלמא"</h3>
+              <span class="menu-card-price">52 ₪</span>
+            </div>
+            <p class="menu-card-desc">ערק איכותי, מיץ רימונים טרי, לימון, סירופ ורדים, מי ורדים, נענע</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-image">
+            <svg viewBox="0 0 400 250" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+              <rect width="400" height="250" fill="#f0ebe3"/>
+              <ellipse cx="200" cy="150" rx="80" ry="40" fill="#c9a86b" opacity="0.3"/>
+              <ellipse cx="200" cy="140" rx="70" ry="35" fill="#7b2d3e" opacity="0.2"/>
+              <text x="200" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#7b2d3e" opacity="0.4">לימונענע</text>
+            </svg>
+          </div>
+          <div class="menu-card-content">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">לימונענע גרוסה</h3>
+              <span class="menu-card-price">24 ₪</span>
+            </div>
+            <p class="menu-card-desc">לימונים טריים, נענע מהגינה, סוכר קנים, מים מינרליים</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="menu-cta">
+        <a href="#reservation" class="btn btn-primary">הזמן שולחן וטעם את הכל</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section gallery" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">גלריה</span>
+        <h2 id="gallery-title">אווירה שמרגישים בעיניים</h2>
+        <p>הצצה לחלל המסעדה, למנות ולחוויה שמחכה לכם אצלנו.</p>
+      </div>
+      <div class="gallery-grid" role="list">
+        <figure class="gallery-item large" role="listitem">
+          <svg viewBox="0 0 800 400" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+            <rect width="800" height="400" fill="#f0ebe3"/>
+            <rect x="100" y="80" width="600" height="240" rx="8" fill="url(#grad2)"/>
+            <defs><linearGradient id="grad2" x1="0" y1="0" x2="800" y2="400" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#e8d5a8" stop-opacity="0.4"/><stop offset="100%" stop-color="#7b2d3e" stop-opacity="0.2"/></linearGradient></defs>
+            <text x="400" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#7b2d3e" opacity="0.5">חלל המסעדה</text>
+          </svg>
+          <figcaption class="gallery-overlay"><span>חלל המסעדה הראשי</span></figcaption>
+        </figure>
+        <figure class="gallery-item" role="listitem">
+          <svg viewBox="0 0 400 400" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+            <rect width="400" height="400" fill="#f0ebe3"/>
+            <circle cx="200" cy="200" r="100" fill="#c9a86b" opacity="0.3"/>
+            <circle cx="200" cy="200" r="70" fill="#7b2d3e" opacity="0.2"/>
+            <text x="200" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#7b2d3e" opacity="0.5">בר יין</text>
+          </svg>
+          <figcaption class="gallery-overlay"><span>בר היין והקוקטיילים</span></figcaption>
+        </figure>
+        <figure class="gallery-item" role="listitem">
+          <svg viewBox="0 0 400 400" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+            <rect width="400" height="400" fill="#f0ebe3"/>
+            <circle cx="200" cy="200" r="100" fill="#c9a86b" opacity="0.3"/>
+            <circle cx="200" cy="200" r="70" fill="#7b2d3e" opacity="0.2"/>
+            <text x="200" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#7b2d3e" opacity="0.5">מרפסת</text>
+          </svg>
+          <figcaption class="gallery-overlay"><span>מרפסת מקורה ומחוממת</span></figcaption>
+        </figure>
+        <figure class="gallery-item" role="listitem">
+          <svg viewBox="0 0 400 400" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+            <rect width="400" height="400" fill="#f0ebe3"/>
+            <circle cx="200" cy="200" r="100" fill="#c9a86b" opacity="0.3"/>
+            <circle cx="200" cy="200" r="70" fill="#7b2d3e" opacity="0.2"/>
+            <text x="200" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#7b2d3e" opacity="0.5">מטבח פתוח</text>
+          </svg>
+          <figcaption class="gallery-overlay"><span>מטבח פתוח - הצגה חיה</span></figcaption>
+        </figure>
+        <figure class="gallery-item" role="listitem">
+          <svg viewBox="0 0 400 400" fill="none" aria-hidden="true" style="width:100%;height:100%;">
+            <rect width="400" height="400" fill="#f0ebe3"/>
+            <circle cx="200" cy="200" r="100" fill="#c9a86b" opacity="0.3"/>
+            <circle cx="200" cy="200" r="70" fill="#7b2d3e" opacity="0.2"/>
+            <text x="200" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#7b2d3e" opacity="0.5">חדר פרטי</text>
+          </svg>
+          <figcaption class="gallery-overlay"><span>חדר פרטי לאירועים</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="section testimonials" aria-labelledby="testimonials-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">מה אומרים עלינו</span>
+        <h2 id="testimonials-title">אורחים שחזרו לספר</h2>
+        <p>ביקורות אמיתיות מאורחים שביקרו אצלנו ונהנו מחוויה מלאה.</p>
+      </div>
+      <div class="testimonials-slider" role="list">
+        <article class="testimonial-card" role="listitem">
+          <div class="testimonial-stars" aria-label="דירוג 5 כוכבים">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-text">"אחת המסעדות הטובות בתל אביב. האוכל מדויק, השירות חם ומקצועי, והאווירה פשוט מושלמת. הקרפצ'יו סלק והדג השלם הם חובה!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" aria-hidden="true">מ״כ</div>
+            <div>
+              <div class="author-name">מיכל כהן</div>
+              <div class="author-role">ביקרה באוקטובר 2024</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card" role="listitem">
+          <div class="testimonial-stars" aria-label="דירוג 5 כוכבים">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-text">"חגגנו יום הולדת 40 לבעלי בחדר הפרטי. הצוות דאג לכל פרט, התפריט הותאם אישית, והיין היה מצוין. חוויה בלתי נשכחת."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" aria-hidden="true">ד״ל</div>
+            <div>
+              <div class="author-name">דוד לוי</div>
+              <div class="author-role">ביקר בספטמבר 2024</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card" role="listitem">
+          <div class="testimonial-stars" aria-label="דירוג 5 כוכבים">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="testimonial-text">"המלבי הכי טוב שאכלתי בארץ — ואני אוכל מלבי בכל מקום. הקוקטייל 'אלמא' גאוני. מקום שחוזרים אליו שוב ושוב."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" aria-hidden="true">ש״ר</div>
+            <div>
+              <div class="author-name">שרה רוזן</div>
+              <div class="author-role">ביקרה בנובמבר 2024</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation -->
+  <section id="reservation" class="section reservation" aria-labelledby="reservation-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">הזמנת שולחן</span>
+        <h2 id="reservation-title">שמור מקום לחוויה הבאה שלך</h2>
+        <p>הזמינו שולחן בקלות ובמהירות. הצוות שלנו יחזור אליכם לאישור תוך דקות ספורות.</p>
+      </div>
+      <div class="reservation-grid">
+        <div class="reservation-info">
+          <h3>מעדיפים לדבר איתנו?</h3>
+          <p>אנחנו זמינים בטלפון לכל שאלה, בקשה מיוחדת או אירוע פרטי. נשמח לעזור לכם לתכנן את הערב המושלם.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-text">
+                <strong>טלפון להזמנות</strong>
+                <span>03-555-0123</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div class="contact-text">
+                <strong>שעות פעילות</strong>
+                <span>א׳-ה׳ 12:00-23:00 | ו׳ 12:00-16:00 | ש׳ 19:00-23:00</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="contact-text">
+                <strong>כתובת</strong>
+                <span>רחוב דיזנגוף 123, תל אביב (פינת פרישמן)</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6L12 13L2 6"/></svg>
+              </div>
+              <div class="contact-text">
+                <strong>אימייל</strong>
+                <span>reservations@alma-tlv.co.il</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <form class="reservation-form" action="#" method="POST" aria-label="טופס הזמנת שולחן">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">שם מלא *</label>
+              <input type="text" id="name" name="name" required autocomplete="name" placeholder="ישראל ישראלי">
+            </div>
+            <div class="form-group">
+              <label for="phone">טלפון *</label>
+              <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="050-1234567">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">אימייל</label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="email@example.com">
+            </div>
+            <div class="form-group">
+              <label for="guests">מספר סועדים *</label>
+              <select id="guests" name="guests" required>
+                <option value="">בחר מספר</option>
+                <option value="1">1 סועד</option>
+                <option value="2" selected>2 סועדים</option>
+                <option value="3">3 סועדים</option>
+                <option value="4">4 סועדים</option>
+                <option value="5">5 סועדים</option>
+                <option value="6">6 סועדים</option>
+                <option value="7">7 סועדים</option>
+                <option value="8">8 סועדים</option>
+                <option value="9+">9+ (אירוע פרטי)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">תאריך *</label>
+              <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-group">
+              <label for="time">שעה *</label>
+              <select id="time" name="time" required>
+                <option value="">בחר שעה</option>
+                <option value="12:00">12:00</option>
+                <option value="13:00">13:00</option>
+                <option value="14:00">14:00</option>
+                <option value="15:00">15:00</option>
+                <option value="16:00">16:00</option>
+                <option value="17:00">17:00</option>
+                <option value="18:00">18:00</option>
+                <option value="19:00">19:00</option>
+                <option value="20:00">20:00</option>
+                <option value="21:00">21:00</option>
+                <option value="22:00">22:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="notes">הערות מיוחדות (אלרגיות, אירוע, בקשות מיוחדות)</label>
+            <textarea id="notes" name="notes" placeholder="למשל: אלרגיה לאגוזים, חוגגים יום הולדת, מבקשים שולחן ליד החלון..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+            שלח בקשת הזמנה
+          </button>
+          <p class="form-note">* שדות חובה. שליחת הטופס מהווה בקשה בלבד — ההזמנה מאושרת רק לאחר קבלת אישור טלפוני או בהודעה חוזרת.</p>
         </form>
       </div>
     </div>
   </section>
-</main>
 
-<footer>
-  <p>קפה הדובדבן · רחוב הדקל 14, תל אביב · 2026</p>
-</footer>
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo" aria-label="מסעדת אלמא - דף הבית">אלמ<span>ה</span></a>
+          <p>מסעדת אלמא מציעה חוויה קולינרית ים תיכונית אותנטית בלב תל אביב, עם תפריט עונתי, חומרי גלם מקומיים ואווירה חמה שמרגישה כמו בית.</p>
+          <div class="social-links" role="list" aria-label="רשתות חברתיות">
+            <a href="#" class="social-link" aria-label="אינסטגרם" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="social-link" aria-label="פייסבוק" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="social-link" aria-label="גוגל מפות" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+            <a href="#" class="social-link" aria-label="טריפאדוויזור" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></a>
+          </div>
+        </div>
+        <nav class="footer-column" aria-label="ניווט מהיר">
+          <h4>ניווט מהיר</h4>
+          <ul class="footer-links">
+            <li><a href="#about">הסיפור שלנו</a></li>
+            <li><a href="#menu">התפריט</a></li>
+            <li><a href="#gallery">גלריה</a></li>
+            <li><a href="#testimonials">ביקורות</a></li>
+            <li><a href="#reservation">הזמנת שולחן</a></li>
+          </ul>
+        </nav>
+        <div class="footer-column">
+          <h4>שעות פתיחה</h4>
+          <ul class="footer-links">
+            <li><a href="#">א׳ - ה׳: 12:00 - 23:00</a></li>
+            <li><a href="#">ו׳: 12:00 - 16:00</a></li>
+            <li><a href="#">ש׳: 19:00 - 23:00</a></li>
+            <li><a href="#">מטבח נסגר שעה לפני הסגירה</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>צור קשר</h4>
+          <ul class="footer-links">
+            <li><a href="tel:03-555-0123">03-555-0123</a></li>
+            <li><a href="mailto:reservations@alma-tlv.co.il">reservations@alma-tlv.co.il</a></li>
+            <li><a href="#">דיזנגוף 123, תל אביב</a></li>
+            <li><a href="#">חניה בחניון דיזנגוף סנטר</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 מסעדת אלמא. כל הזכויות שמורות.</p>
+        <nav class="footer-bottom-links" aria-label="קישורים משפטיים">
+          <a href="#">תקנון האתר</a>
+          <a href="#">מדיניות פרטיות</a>
+          <a href="#">הצהרת נגישות</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
 
-<script>
-  var toggle = document.getElementById('menuToggle');
-  var nav = document.getElementById('siteNav');
-  toggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  nav.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', function () {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
+  <script>
+    // Header scroll effect
+    const header = document.querySelector('.site-header');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll > 20) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+      lastScroll = currentScroll;
+    }, { passive: true });
+
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileOverlay = document.querySelector('.mobile-overlay');
+
+    function toggleMenu() {
+      const isOpen = mobileMenu.classList.toggle('open');
+      mobileOverlay.classList.toggle('open');
+      menuToggle.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.setAttribute('aria-label', isOpen ? 'סגור תפריט' : 'פתח תפריט');
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    menuToggle.addEventListener('click', toggleMenu);
+    mobileOverlay.addEventListener('click', toggleMenu);
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (mobileMenu.classList.contains('open')) toggleMenu();
+      });
     });
-  });
-  document.getElementById('bookingForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = document.getElementById('name').value.trim();
-    document.getElementById('formNote').textContent = 'תודה ' + name + ', קיבלנו את הבקשה ונחזור אליכם בקרוב.';
-    this.reset();
-  });
-</script>
+
+    // Menu tabs
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('[role="tabpanel"]');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('aria-controls');
+        tabButtons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        tabPanels.forEach(p => p.hidden = true);
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById(target).hidden = false;
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          const headerHeight = header.offsetHeight;
+          const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+          window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Form submission handling
+    const reservationForm = document.querySelector('.reservation-form');
+    reservationForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;animation:spin 1s linear infinite"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-opacity="1" stroke-linecap="round"/></svg> שולח...';
+      submitBtn.disabled = true;
+
+      // Simulate submission
+      setTimeout(() => {
+        submitBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><polyline points="20 6 9 17 4 12"/></svg> הבקשה נשלחה! נחזור אליך בקרוב';
+        submitBtn.style.background = '#2d7d32';
+        submitBtn.style.borderColor = '#2d7d32';
+        this.reset();
+        setTimeout(() => {
+          submitBtn.innerHTML = originalText;
+          submitBtn.style.background = '';
+          submitBtn.style.borderColor = '';
+          submitBtn.disabled = false;
+        }, 5000);
+      }, 1500);
+    });
+
+    // Add spin animation for loading
+    const style = document.createElement('style');
+    style.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
+    document.head.appendChild(style);
+
+    // Set min date for reservation to today
+    const dateInput = document.getElementById('date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+
+    // Intersection Observer for scroll animations (optional enhancement)
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.section-header, .menu-card, .testimonial-card, .gallery-item, .about-image, .about-text, .reservation-info, .reservation-form').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
 </body>
 </html>
