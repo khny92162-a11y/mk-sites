@@ -293,3 +293,22 @@
   .agent.is-stage .agent__slot.is-busy:first-child { display: none; }
   .agent.is-stage .agent__done span { padding: 0.2rem 0.55rem; font-size: 0.78rem; }
 }
+
+/* Desktop stage on short screens (small laptops): everything must fit one screen. */
+@media (min-width: 900px) {
+  .agent.is-stage .agent__copy .h2 { font-size: clamp(1.6rem, min(1rem + 2.2vw, 5.2svh), 3.2rem); }
+  .agent.is-stage .agent__pin { padding-block: calc(var(--nav-h, 64px) + 2svh) 2svh; }
+  .agent.is-stage .agent__copy { gap: clamp(0.5rem, 2svh, var(--s4)); }
+}
+@media (min-width: 900px) and (max-height: 860px) {
+  .agent.is-stage .agent__eyebrow { display: none; }
+  .agent.is-stage .agent__step:not(.is-active) span { display: none; }
+  .agent.is-stage .agent__step { padding-block: 0.15rem; }
+  .agent.is-stage .agent__cal { padding: var(--s3); }
+  .agent.is-stage .agent__slot { padding-block: 0.45rem; }
+  .agent.is-stage .agent__demo { gap: var(--s2); }
+}
+@media (min-width: 900px) and (max-height: 700px) {
+  .agent.is-stage .agent__slot:first-child { display: none; }
+  .agent.is-stage .agent__done { display: none; }
+}
