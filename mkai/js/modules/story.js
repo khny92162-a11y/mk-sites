@@ -1,8 +1,14 @@
-// #story — "the night call": pinned 3-beat scroll scene (>=768px, full motion),
-// stacked in-view reveals otherwise (narrow, reduced motion, lite, no GSAP).
+// #story — "the night call": one scrubbed 3-beat scroll scene (full motion).
+// Wide: ScrollTrigger pin. Phone portrait: CSS sticky stage, so the address bar and
+// touch scrolling cannot make it jump; it is light, so lite phones get it too.
+// Stacked in-view reveals otherwise
+// (reduced motion, lite on wide screens, phone landscape, tiny phones, no GSAP).
 
-const WIDE = '(min-width: 768px)';
-const NARROW = '(max-width: 767.98px)';
+const WIDE = '(min-width: 768px) and (min-height: 481px)';
+// device-height, not height: height changes while the address bar slides away
+const PHONE = '(min-width: 340px) and (max-width: 767.98px) and (orientation: portrait) and (min-device-height: 600px)';
+// everything the two scenes do not fit: phone on its side, tiny phones
+const ALWAYS = 'all';
 const MISSED_TOTAL = 7;
 
 export function init(section, ctx = {}) {
@@ -98,8 +104,9 @@ export function init(section, ctx = {}) {
   };
 
   /* ---------- pinned mode: one scrubbed timeline ---------- */
-  const pinned = () => {
+  const pinned = (phone) => {
     section.classList.add('story--pinned');
+    section.classList.toggle('story--phone', phone);
     setBars(0.06);
 
     const q = (el, s) => Array.from(el.querySelectorAll(s));
@@ -136,13 +143,11 @@ export function init(section, ctx = {}) {
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
-        trigger: stage,
-        start: 'top top',
-        end: '+=170%',
-        pin: stage,
-        scrub: 0.7,
-        anticipatePin: 1,
+        ...(phone
+          ? { trigger: section, start: 'top top', end: 'bottom bottom', scrub: 0.4 }
+          : { trigger: stage, start: 'top top', end: '+=170%', pin: stage, scrub: 0.7, anticipatePin: 1 }),
         invalidateOnRefresh: true,
+        onToggle: (self) => section.classList.toggle('is-playing', self.isActive), // the chat button hides meanwhile on phones
         onUpdate: () => setTarget(tl.time() >= B3_AT ? 1 : 0),
       },
     });
@@ -185,7 +190,7 @@ export function init(section, ctx = {}) {
     tl.to({}, { duration: 0.8 }); // hold the answer before the pin releases
 
     return () => {
-      section.classList.remove('story--pinned');
+      section.classList.remove('story--pinned', 'story--phone', 'is-playing');
       if (countEl) countEl.textContent = String(MISSED_TOTAL);
       countEl?.classList.remove('is-bump');
       setTarget(0);
@@ -194,10 +199,12 @@ export function init(section, ctx = {}) {
 
   let mm = null;
   let stackedCleanup = null;
-  if (gsap && ST && !reduced && !lite) {
+  if (gsap && ST && !reduced) {
     gsap.registerPlugin(ST);
     mm = gsap.matchMedia();
-    mm.add({ wide: WIDE, narrow: NARROW }, (c) => (c.conditions.wide ? pinned() : stacked()));
+    mm.add({ wide: WIDE, phone: PHONE, any: ALWAYS }, ({ conditions: c }) => (
+      c.phone || (c.wide && !lite) ? pinned(c.phone) : stacked()
+    ));
   } else {
     stackedCleanup = stacked();
   }

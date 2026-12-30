@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>MKAI | סוכן AI שעונה ללקוחות בטלפון ובצ'אט, 24/7</title>
-  <meta name="claude:search" content="Preview of a Hebrew right-to-left business landing page for an AI phone receptionist. Dark night theme with a living aurora voice orb, a scroll story about a missed night call, an interactive call simulator, a classic phone keypad with tones, a services bento and a missed-call cost calculator.">
-  <meta name="description" content="סוכן AI שעונה ללקוחות של העסק בטלפון ובצ'אט, בעברית טבעית, 24/7. בודק מה פנוי ביומן, קובע תורים ושולח אישור. גם בטלפון כשר. ועוד: אתרים, תוכן ומשחקים לעסקים.">
+  <title>מזכירה וירטואלית בבינה מלאכותית, מענה טלפוני 24/7 | MKAI</title>
+  <meta name="description" content="מזכירה וירטואלית לעסק: מענה טלפוני אוטומטי בבינה מלאכותית. סוכן AI שעונה ללקוחות בטלפון ובצ'אט, בעברית טבעית, 24/7. ואפשר לחבר אותו ליומן לקביעת תורים. גם בטלפון כשר. ועוד: אתרים, תוכן ומשחקים לעסקים.">
   <link rel="canonical" href="https://khny92162-a11y.github.io/mk-sites/mkai/">
   <meta name="robots" content="index, follow, max-snippet:-1">
   <meta name="theme-color" content="#070A14">
@@ -13,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="he_IL">
   <meta property="og:site_name" content="MKAI">
-  <meta property="og:title" content="MKAI | סוכן AI שעונה ללקוחות בטלפון ובצ'אט, 24/7">
-  <meta property="og:description" content="סוכן AI שעונה ללקוחות בטלפון ובצ'אט, בעברית טבעית, 24/7, וקובע תורים ביומן. גם בטלפון כשר.">
+  <meta property="og:title" content="מזכירה וירטואלית בבינה מלאכותית, מענה טלפוני 24/7 | MKAI">
+  <meta property="og:description" content="סוכן AI שעונה ללקוחות בטלפון ובצ'אט, בעברית טבעית, 24/7, ומתחבר ליומן לקביעת תורים. גם בטלפון כשר.">
   <meta property="og:url" content="https://khny92162-a11y.github.io/mk-sites/mkai/">
   <meta property="og:image" content="https://khny92162-a11y.github.io/mk-sites/mkai/img/hero.webp">
   <meta property="og:image:width" content="1344">
@@ -57,7 +56,7 @@
   --fs-body: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
   --fs-small: 0.9375rem;
   --fs-h3: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
-  --fs-h2: clamp(2rem, min(1.3rem + 3vw, 6.4svh), 3.75rem); /* also follows screen height: short laptop screens */
+  --fs-h2: clamp(2rem, min(1.3rem + 3vw, 6.4svh), 3.75rem);
   --fs-h1: clamp(2.6rem, min(1.4rem + 5.6vw, 10.5svh), 6rem);
   --lh-tight: 1.05;
   --lh-head: 1.15;
@@ -1097,7 +1096,7 @@ html.nav-open .nav {
   color: var(--muted);
 }
 
-/* ---------- pinned mode (JS, >=768px, full motion) ---------- */
+/* ---------- pinned mode (JS, full motion) ---------- */
 .story--pinned .story__stage {
   height: 100vh;
   height: 100svh;
@@ -1120,7 +1119,57 @@ html.nav-open .nav {
   background-size: 100% 100%;
 }
 
-/* ---------- reveal mode (JS stacked: narrow / reduced / lite) ---------- */
+/* phone: sticky stage; the section's extra height is the scroll length of the scene */
+.story--phone {
+  height: 320vh;
+  height: calc(100lvh + 220svh);
+}
+.story--phone .story__stage {
+  position: sticky;
+  inset-block-start: 0;
+  height: 100vh;
+  height: 100lvh; /* sky also covers the strip behind the address bar */
+}
+.story--phone .story__beats {
+  height: 100vh;
+  height: 100svh; /* content stays inside what is always visible */
+  padding-block: 5rem 1.25rem; /* top clears the fixed header */
+}
+.story--phone .story__beat {
+  gap: clamp(1rem, 4svh, 2.5rem);
+}
+.story--phone .story__line {
+  font-size: clamp(1.75rem, min(9.4vw, 5.2svh), 2.75rem);
+}
+.story--phone .story__clock {
+  font-size: clamp(4.5rem, min(27vw, 15svh), 8rem);
+}
+.story--phone .story__night .story__phone {
+  width: clamp(8rem, 26svh, 13rem);
+}
+.story--phone .story__ledger {
+  gap: clamp(0.75rem, 2.6svh, 1.5rem);
+}
+.story--phone .story__count {
+  font-size: clamp(4rem, 13svh, 7rem);
+}
+.story--phone .story__miss {
+  padding-block: clamp(0.3rem, 1.1svh, 0.75rem);
+}
+.story--phone .story__live {
+  gap: clamp(0.75rem, 2.2svh, 1.5rem);
+}
+.story--phone .story__wave {
+  block-size: clamp(2.5rem, 9svh, 5rem);
+}
+.story--phone .story__cta {
+  margin-block-start: var(--s2);
+}
+.story--phone .story__tline {
+  grid-template-columns: 3rem minmax(0, 1fr);
+}
+
+/* ---------- reveal mode (JS stacked: landscape phone / reduced / lite) ---------- */
 .story--reveal .story__beat {
   opacity: 0;
   transform: translateY(1.5rem);
@@ -1504,6 +1553,7 @@ html.nav-open .nav {
   .agent.is-stage .agent__slot:first-child { display: none; }
   .agent.is-stage .agent__done { display: none; }
 }
+
 
 /* css/sections/call.css */
 /* #call — interactive call simulator (module: call-sim) */
@@ -3424,91 +3474,108 @@ html:not(.js) .chat { display: none !important; }
 
 .chat { position: fixed; inset-inline-end: max(1rem, env(safe-area-inset-left)); inset-block-end: max(1rem, env(safe-area-inset-bottom)); z-index: 90; }
 
-.chat__fab {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s2);
-  min-block-size: 52px;
-  padding: 0 var(--s5);
-  border: 1px solid color-mix(in srgb, var(--aurora) 55%, transparent);
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--night) 88%, transparent);
-  color: var(--text);
-  font: inherit;
-  font-weight: 500;
-  cursor: pointer;
-  box-shadow: 0 12px 40px -12px color-mix(in srgb, var(--aurora) 55%, transparent);
-  backdrop-filter: blur(10px);
-  transition: transform var(--dur-1, .2s) ease, background-color var(--dur-1, .2s) ease;
+/* the agent's face: a small voice orb, same light as the hero */
+.chat__orb {
+  --d: 2.25rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+  inline-size: var(--d); block-size: var(--d); flex: none; border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, var(--ice), var(--aurora) 42%, var(--violet) 105%);
+  box-shadow: 0 0 22px -4px color-mix(in srgb, var(--aurora) 70%, transparent), inset 0 -4px 10px color-mix(in srgb, var(--violet) 55%, transparent);
 }
-.chat__fab svg { color: var(--aurora); }
-.chat__fab:hover { transform: translateY(-2px); background: var(--deep); }
-.chat.is-open .chat__fab { display: none; }
+.chat__orb--lg { --d: 2.9rem; }
+.chat__orb i { inline-size: 2.5px; block-size: 42%; border-radius: 2px; background: var(--ink); transform: scaleY(.35); }
+.chat__orb i:nth-child(2), .chat__orb i:nth-child(4) { transform: scaleY(.7); }
+.chat__orb i:nth-child(3) { transform: scaleY(1); }
+.chat__fab:hover .chat__orb i, .chat.is-busy .chat__orb i { animation: chat-talk .9s infinite ease-in-out; }
+.chat__orb i:nth-child(2) { animation-delay: -.2s !important; }
+.chat__orb i:nth-child(3) { animation-delay: -.45s !important; }
+.chat__orb i:nth-child(4) { animation-delay: -.65s !important; }
+@keyframes chat-talk { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+
+.chat__fab {
+  display: inline-flex; align-items: center; gap: var(--s3);
+  min-block-size: 56px; padding: 0; padding-inline: .6rem 1.35rem;
+  border: 1px solid var(--line-strong); border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--deep) 94%, transparent); color: var(--text);
+  font: inherit; font-weight: 600; cursor: pointer;
+  box-shadow: var(--shadow-2);
+  transition: transform var(--dur-1) var(--ease-out), border-color var(--dur-1) ease;
+}
+.chat__fab:hover { transform: translateY(-2px); border-color: var(--aurora); }
+.chat.is-open .chat__fab { visibility: hidden; }
+.chat__shade { display: none; }
 
 .chat__panel {
   position: fixed;
   inset-inline-end: max(1rem, env(safe-area-inset-left));
   inset-block-end: max(1rem, env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  inline-size: min(24rem, calc(100vw - 2rem));
-  block-size: min(36rem, calc(100dvh - 6rem));
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-lg);
-  background: linear-gradient(170deg, var(--deep), var(--night) 45%);
-  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .8), 0 0 0 1px color-mix(in srgb, var(--aurora) 12%, transparent);
-  overflow: hidden;
-  animation: chat-in .35s cubic-bezier(.16, 1, .3, 1);
+  display: flex; flex-direction: column;
+  inline-size: min(25.5rem, calc(100vw - 2rem));
+  block-size: min(41rem, calc(100dvh - 6rem));
+  border: 1px solid var(--line-strong); border-radius: var(--r-lg);
+  background: radial-gradient(120% 34% at 85% 0%, color-mix(in srgb, var(--aurora) 15%, transparent), transparent 75%), radial-gradient(90% 30% at 5% 4%, color-mix(in srgb, var(--violet) 22%, transparent), transparent 75%), var(--night);
+  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .85);
+  overflow: hidden; outline: 0;
+  animation: chat-in .38s var(--ease-out);
 }
 .chat__panel[hidden] { display: none; }
-@keyframes chat-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+@keyframes chat-in { from { opacity: 0; transform: translateY(20px); } }
 
-.chat__head { display: flex; align-items: center; gap: var(--s3); padding: var(--s4) var(--s4) var(--s3); border-block-end: 1px solid var(--line); }
-.chat__avatar { display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border-radius: 50%; color: var(--ink); background: var(--aurora); flex: none; }
+.chat__head { display: flex; align-items: center; gap: var(--s3); padding: 1.1rem 1.1rem .9rem; }
 .chat__who { flex: 1; min-inline-size: 0; }
-.chat__title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; }
-.chat__status { display: flex; align-items: center; gap: .4rem; font-size: .8125rem; color: var(--muted); }
-.chat__dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--aurora); box-shadow: 0 0 10px var(--aurora); }
-.chat__close { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
-.chat__close:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+.chat__title { margin: 0; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
+.chat__status { display: flex; align-items: center; gap: .45rem; margin: 0; font-size: .85rem; line-height: 1.4; color: var(--muted); }
+.chat__dot { inline-size: 8px; block-size: 8px; flex: none; border-radius: 50%; background: var(--aurora); }
+.chat__icon { display: grid; place-items: center; inline-size: 44px; block-size: 44px; margin-inline-start: -.35rem; flex: none; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.chat__icon[hidden] { display: none; }
+.chat__icon:hover { color: var(--text); background: color-mix(in srgb, var(--text) 9%, transparent); }
 
-.chat__log { flex: 1; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: var(--s2); padding: var(--s4); }
-.chat__msg { max-inline-size: 86%; padding: .6rem .9rem; border-radius: 16px; line-height: 1.5; font-size: .975rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-.chat__msg--bot { align-self: flex-start; border-start-start-radius: 4px; background: color-mix(in srgb, var(--text) 8%, transparent); }
-.chat__msg--me { align-self: flex-end; border-start-end-radius: 4px; background: color-mix(in srgb, var(--aurora) 20%, var(--night)); border: 1px solid color-mix(in srgb, var(--aurora) 30%, transparent); }
-.chat__msg a { color: var(--amber); font-weight: 700; }
-.chat__msg.is-typing { display: inline-flex; gap: 4px; padding-block: .85rem; }
+.chat__log { flex: 1; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: .65rem; padding: .5rem 1.1rem 1rem; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.chat__log:focus-visible { outline: 2px solid var(--aurora); outline-offset: -3px; }
+.chat__msg { max-inline-size: 85%; padding: .7rem 1rem; border-radius: 20px; line-height: 1.55; font-size: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; animation: chat-msg .32s var(--ease-out); }
+@keyframes chat-msg { from { opacity: 0; transform: translateY(8px); } }
+.chat__msg--bot { align-self: flex-start; border-end-start-radius: 6px; background: var(--deep-2); color: var(--text); }
+.chat__msg--me { align-self: flex-end; border-end-end-radius: 6px; background: var(--aurora); color: var(--ink); font-weight: 500; }
+.chat__msg a { color: var(--amber); font-weight: 700; white-space: nowrap; }
+.chat__msg--me a { color: inherit; }
+.chat__msg.is-typing { display: inline-flex; gap: 5px; padding-block: 1.05rem; }
 .chat__msg.is-typing i { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--muted); animation: chat-dot 1s infinite ease-in-out; }
 .chat__msg.is-typing i:nth-child(2) { animation-delay: .15s; }
 .chat__msg.is-typing i:nth-child(3) { animation-delay: .3s; }
-@keyframes chat-dot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+@keyframes chat-dot { 0%, 100% { opacity: .35; transform: none; } 50% { opacity: 1; transform: translateY(-3px); } }
 
-.chat__quick { display: flex; flex-wrap: wrap; gap: var(--s2); padding: 0 var(--s4) var(--s3); }
+.chat__quick { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: 0 1.1rem .9rem; }
 .chat__quick[hidden] { display: none; }
-.chat__chip { min-block-size: 36px; padding: .3rem .8rem; border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: none; color: var(--text); font: inherit; font-size: .875rem; cursor: pointer; }
-.chat__chip:hover { border-color: var(--aurora); color: var(--aurora); }
+.chat__chip { min-block-size: 56px; padding: .6rem .9rem; border: 1px solid var(--line-strong); border-radius: 16px; background: color-mix(in srgb, var(--deep) 70%, transparent); color: var(--text); font: inherit; font-size: .94rem; line-height: 1.3; text-align: start; cursor: pointer; transition: border-color var(--dur-1) ease, background-color var(--dur-1) ease; }
+.chat__chip:hover { border-color: var(--aurora); background: var(--deep-2); }
 
-.chat__form { display: flex; gap: var(--s2); padding: var(--s3) var(--s4); border-block-start: 1px solid var(--line); }
-.chat__input { flex: 1; min-inline-size: 0; min-block-size: 46px; padding: 0 var(--s4); border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--ink); color: var(--text); font: inherit; font-size: 1rem; }
-.chat__input:focus-visible { outline: 2px solid var(--aurora); outline-offset: 1px; border-color: transparent; }
-.chat__send { display: grid; place-items: center; inline-size: 46px; block-size: 46px; flex: none; border: 0; border-radius: 50%; background: var(--amber); color: var(--ink); cursor: pointer; }
-.chat__send:disabled { opacity: .5; cursor: wait; }
-.chat__note { padding: 0 var(--s4) var(--s3); font-size: .75rem; color: var(--muted); }
+.chat__form { position: relative; margin: 0 1.1rem; }
+.chat__input { inline-size: 100%; min-block-size: 54px; padding-block: 0; padding-inline: 1.15rem 3.6rem; border: 1px solid var(--line-strong); border-radius: 27px; background: var(--ink); color: var(--text); font: inherit; font-size: 1rem; }
+.chat__input::placeholder { color: var(--muted); opacity: 1; }
+.chat__input:focus-visible { outline: 2px solid var(--aurora); outline-offset: 0; border-color: transparent; box-shadow: none; }
+.chat__send { position: absolute; inset-inline-end: 5px; inset-block-start: 5px; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border: 0; border-radius: 50%; background: var(--amber); color: var(--amber-ink); cursor: pointer; }
+.chat__send:disabled { opacity: .45; cursor: wait; }
+.chat__note { margin: 0; padding: .6rem 1.1rem .85rem; font-size: .8125rem; line-height: 1.4; text-align: center; color: var(--muted); }
+.chat__note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 560px) {
   .chat__fab-text { display: none; }
-  .chat__fab { inline-size: 56px; block-size: 56px; padding: 0; justify-content: center; }
-  .chat__panel { inset: auto 0 0 0; inline-size: 100%; block-size: min(82dvh, 40rem); border-radius: var(--r-lg) var(--r-lg) 0 0; border-inline: 0; border-block-end: 0; }
+  .chat__fab { inline-size: 58px; block-size: 58px; padding: 0; justify-content: center; }
+  .chat.is-open .chat__shade { display: block; position: fixed; inset: 0; background: rgba(4, 6, 13, .66); }
+  .chat__panel { inset: auto 0 var(--kb, 0px) 0; inline-size: 100%; block-size: min(44rem, calc(var(--vvh, 100dvh) - 2.5rem)); border-radius: var(--r-lg) var(--r-lg) 0 0; border-inline: 0; border-block-end: 0; }
+  .chat__note { padding-block-end: max(.85rem, env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chat__panel { animation: none; }
-  .chat__msg.is-typing i { animation: none; opacity: .7; }
+  .chat__panel, .chat__msg, .chat__msg.is-typing i, .chat.is-busy .chat__orb i, .chat__fab:hover .chat__orb i { animation: none; }
 }
+/* the phone scroll scene uses the whole screen: the button steps aside until it ends */
+.chat__fab { transition: transform var(--dur-1) var(--ease-out), border-color var(--dur-1) ease, opacity var(--dur-2) ease, visibility var(--dur-2); }
+body:has(.story--phone.is-playing) .chat__fab { opacity: 0; visibility: hidden; }
 
   </style>
-  <link rel="modulepreload" href="js/main.js?v=d6f8cb19bb">
+  <link rel="modulepreload" href="js/main.js?v=91aeb0217e">
   <link rel="modulepreload" href="js/config.js">
-  <link rel="modulepreload" href="js/modules/hero.js?v=d6f8cb19bb">
+  <link rel="modulepreload" href="js/modules/hero.js?v=91aeb0217e">
   <link rel="modulepreload" href="js/modules/hero-shader.js">
 
   <script type="application/ld+json">
@@ -3534,7 +3601,7 @@ html:not(.js) .chat { display: none !important; }
     "@type": "OfferCatalog",
     "name": "שירותי MKAI",
     "itemListElement": [
-     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "מוקדן AI טלפוני", "description": "עונה לכל שיחה 24/7 בעברית טבעית: מקבל הזמנות, קובע תורים, עונה על שאלות ומעביר לאדם כשצריך. עובד גם מול טלפון כשר.", "provider": {"@id": "https://khny92162-a11y.github.io/mk-sites/mkai/#mkai"}, "areaServed": "IL"}},
+     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "מוקדן AI טלפוני", "description": "עונה לכל שיחה 24/7 בעברית טבעית: מקבל הזמנות, קובע תורים (בחיבור ליומן), עונה על שאלות ומעביר לאדם כשצריך. עובד גם מול טלפון כשר.", "provider": {"@id": "https://khny92162-a11y.github.io/mk-sites/mkai/#mkai"}, "areaServed": "IL"}},
      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "קווי AI בימות המשיח", "description": "קו טלפון חכם שמדבר עם המתקשרים בעברית: מידע, הזמנות ושירות, לציבור בלי אינטרנט.", "provider": {"@id": "https://khny92162-a11y.github.io/mk-sites/mkai/#mkai"}, "areaServed": "IL"}},
      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "אתרים ודפי נחיתה", "description": "אתרים מהירים, נגישים ומותאמים לנייד שבנויים להביא פניות.", "provider": {"@id": "https://khny92162-a11y.github.io/mk-sites/mkai/#mkai"}, "areaServed": "IL"}},
      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "בוטים חכמים", "description": "בוטים לאתר, לוואטסאפ ולטלגרם שעונים ללקוחות, אוספים לידים ומסננים פניות.", "provider": {"@id": "https://khny92162-a11y.github.io/mk-sites/mkai/#mkai"}, "areaServed": "IL"}},
@@ -3558,10 +3625,11 @@ html:not(.js) .chat { display: none !important; }
    "@type": "FAQPage",
    "@id": "https://khny92162-a11y.github.io/mk-sites/mkai/#faq",
    "mainEntity": [
+    {"@type": "Question", "name": "מה זו מזכירה וירטואלית?", "acceptedAnswer": {"@type": "Answer", "text": "מזכירה וירטואלית היא מענה טלפוני אוטומטי עם בינה מלאכותית: היא עונה לשיחות של העסק בעברית, בכל שעה, עונה על שאלות, רושמת פרטים, ובחיבור ליומן גם קובעת תורים."}},
     {"@type": "Question", "name": "זה עובד גם ללקוחות עם טלפון כשר?", "acceptedAnswer": {"@type": "Answer", "text": "כן. המוקדן עונה בשיחת טלפון רגילה. המתקשר לא צריך אינטרנט, אפליקציה או סמארטפון."}},
     {"@type": "Question", "name": "המוקדן באמת מדבר עברית טבעית?", "acceptedAnswer": {"@type": "Answer", "text": "כן. הוא מבין דיבור חופשי ועונה בקול טבעי. הדרך הכי פשוטה לבדוק: חייגו לסוכן שלנו 077-222-3836 ותשמעו בעצמכם."}},
     {"@type": "Question", "name": "מה קורה כשהמוקדן לא יודע לענות?", "acceptedAnswer": {"@type": "Answer", "text": "הוא מעביר את השיחה אליכם, או רושם את הפרטים ומבטיח שתחזרו. אתם מחליטים מה מתאים לעסק."}},
-    {"@type": "Question", "name": "הוא יכול לקבוע תורים ביומן שלי?", "acceptedAnswer": {"@type": "Answer", "text": "כן. מחברים אותו ליומן או למערכת שאתם כבר עובדים איתה. הוא בודק מה באמת פנוי, קובע, רושם ביומן ושולח ללקוח אישור במייל או ב־SMS."}},
+    {"@type": "Question", "name": "הוא יכול לקבוע תורים ביומן שלי?", "acceptedAnswer": {"@type": "Answer", "text": "כן, כחלק מההתקנה: מחברים אותו ליומן או למערכת שאתם כבר עובדים איתה. הוא בודק מה באמת פנוי, קובע, רושם ביומן ושולח ללקוח אישור במייל או ב־SMS."}},
     {"@type": "Question", "name": "יש גם צ'אט לאתר?", "acceptedAnswer": {"@type": "Answer", "text": "כן. אותו סוכן עונה גם בכתב: באתר שכבר יש לכם, בוואטסאפ, או באתר חדש שנבנה לכם."}},
     {"@type": "Question", "name": "אפשר לנסות לפני שמתחייבים?", "acceptedAnswer": {"@type": "Answer", "text": "כן. אפשר לקבל תקופת ניסיון, לראות איך הסוכן עונה ללקוחות אמיתיים, ורק אז להחליט."}},
     {"@type": "Question", "name": "כמה זמן לוקח להקים?", "acceptedAnswer": {"@type": "Answer", "text": "מערכת בסיסית עולה לאוויר תוך ימים בודדים. פרויקטים גדולים יותר לוקחים לפי ההיקף."}},
@@ -3611,7 +3679,7 @@ html:not(.js) .chat { display: none !important; }
   <div class="wrap hero__inner">
     <div class="hero__content">
       <h1 id="hero-title" class="hero__title"><span class="hero__title-a">כל שיחה נענית.</span><br><span class="hero__title-b">גם ב־2 בלילה.</span></h1>
-      <p class="lead hero__sub">סוכן AI שעונה ללקוחות שלכם בטלפון ובצ'אט, בעברית טבעית, 24/7. בודק מה באמת פנוי ביומן שלכם, קובע תור ושולח אישור. מכל טלפון, גם כשר.</p>
+      <p class="lead hero__sub">סוכן AI שעונה ללקוחות שלכם בטלפון ובצ'אט, בעברית טבעית, 24/7. ובחיבור ליומן שלכם גם בודק מה פנוי, קובע תור ושולח אישור. מכל טלפון, גם כשר.</p>
       <div class="hero__ctas">
         <a class="btn btn--amber" href="tel:+972772223836">חייגו לסוכן שלנו <bdi dir="ltr">077-222-3836</bdi></a>
         <button type="button" class="btn btn--ghost" data-chat-open>כתבו לו בצ'אט</button>
@@ -3721,8 +3789,8 @@ html:not(.js) .chat { display: none !important; }
   <div class="wrap agent__grid">
     <div class="agent__copy">
       <p class="agent__eyebrow">זה המוצר</p>
-      <h2 id="agent-title" class="h2">סוכן AI אחד. עונה בטלפון, בצ'אט, וקובע תורים ביומן שלכם.</h2>
-      <p class="lead">עובד וירטואלי שמדבר עם הלקוחות שלכם בעברית טבעית, בכל שעה. הוא לא רק עונה: הוא נכנס ליומן או למערכת שלכם, בודק מה באמת פנוי, קובע, ושולח אישור.</p>
+      <h2 id="agent-title" class="h2">סוכן AI אחד. עונה בטלפון ובצ'אט, ומתחבר ליומן שלכם.</h2>
+      <p class="lead">עובד וירטואלי שמדבר עם הלקוחות שלכם בעברית טבעית, בכל שעה. הוא לא רק עונה: כשמחברים אותו ליומן או למערכת שלכם, הוא בודק מה באמת פנוי, קובע, ושולח אישור.</p>
 
       <div class="agent__flow">
         <svg class="agent__line" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -3973,7 +4041,7 @@ html:not(.js) .chat { display: none !important; }
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h3l1.8 4.6-2.3 1.5a11.5 11.5 0 0 0 5.4 5.4l1.5-2.3 4.6 1.8v3a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3.5 5.6a2 2 0 0 1 2-2.1z"/><path d="M15 3.2a6 6 0 0 1 5.8 5.8"/><path d="M15 6.9a2.3 2.3 0 0 1 2.1 2.1"/></svg>
           </span>
           <h3 class="svc__title">סוכן AI טלפוני</h3>
-          <p class="svc__text">עונה לכל שיחה, 24/7, בעברית טבעית. בודק ביומן שלכם מה פנוי, קובע תור, שולח אישור, ומעביר אליכם כשצריך אדם. עובד מכל טלפון, גם כשר, גם בקווי ימות המשיח.</p>
+          <p class="svc__text">עונה לכל שיחה, 24/7, בעברית טבעית. בחיבור ליומן שלכם בודק מה פנוי, קובע תור ושולח אישור, ומעביר אליכם כשצריך אדם. עובד מכל טלפון, גם כשר, גם בקווי ימות המשיח.</p>
           <ul class="svc__chips" role="list">
             <li>תורים ישר ליומן</li>
             <li>קבלת הזמנות</li>
@@ -4001,7 +4069,7 @@ html:not(.js) .chat { display: none !important; }
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-7.5L7 20.5V17H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/><path d="M9 9.75v1M15 9.75v1"/><path d="M9.5 13.5a3.6 3.6 0 0 0 5 0"/></svg>
           </span>
           <h3 class="svc__title">אותו סוכן, גם בצ'אט</h3>
-          <p class="svc__text">מוסיפים אותו לאתר שכבר יש לכם, או בונים לכם אתר חדש עם צ'אט מובנה. עונה ללקוחות, קובע תורים ואוסף פניות, גם בוואטסאפ.</p>
+          <p class="svc__text">מוסיפים אותו לאתר שכבר יש לכם, או בונים לכם אתר חדש עם צ'אט מובנה. עונה ללקוחות ואוסף פניות, ובחיבור ליומן גם קובע תורים, גם בוואטסאפ.</p>
           <ul class="svc__chips" role="list">
             <li>באתר הקיים שלכם</li>
             <li>וואטסאפ</li>
@@ -4117,7 +4185,7 @@ html:not(.js) .chat { display: none !important; }
           <span class="visually-hidden calc__sr">11,250 ₪ בחודש, 135,000 ₪ בשנה</span>
         </output>
         <p class="calc__year" aria-hidden="true">בשנה: <bdi dir="ltr" class="calc__yearly">₪135,000</bdi></p>
-        <p class="calc__punch">זה הכסף שהולך היום למתחרה. מוקדן AI עונה גם לשיחות האלה.</p>
+        <p class="calc__punch">זה כסף שעלול ללכת היום למתחרה. מוקדן AI עונה גם לשיחות האלה.</p>
         <div class="calc__cta">
           <a class="btn btn--amber" href="tel:+972772223836">חייגו לסוכן שלנו <bdi dir="ltr">077-222-3836</bdi></a>
         </div>
@@ -4214,6 +4282,10 @@ html:not(.js) .chat { display: none !important; }
 
     <div class="faq__list">
       <details class="faq__item">
+        <summary class="faq__q"><span class="faq__q-text">מה זו מזכירה וירטואלית?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+        <div class="faq__a"><p>מזכירה וירטואלית היא מענה טלפוני אוטומטי עם בינה מלאכותית: היא עונה לשיחות של העסק בעברית, בכל שעה, עונה על שאלות, רושמת פרטים, ובחיבור ליומן גם קובעת תורים. <a href="kosher-phone.html">מענה טלפוני לטלפון כשר</a>.</p></div>
+      </details>
+      <details class="faq__item">
         <summary class="faq__q"><span class="faq__q-text">זה עובד גם ללקוחות עם טלפון כשר?</span><span class="faq__icon" aria-hidden="true"></span></summary>
         <div class="faq__a"><p>כן. המוקדן עונה בשיחת טלפון רגילה. המתקשר לא צריך אינטרנט, אפליקציה או סמארטפון.</p></div>
       </details>
@@ -4227,7 +4299,7 @@ html:not(.js) .chat { display: none !important; }
       </details>
       <details class="faq__item">
         <summary class="faq__q"><span class="faq__q-text">הוא יכול לקבוע תורים ביומן שלי?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-        <div class="faq__a"><p>כן. מחברים אותו ליומן או למערכת שאתם כבר עובדים איתה. הוא בודק מה באמת פנוי, קובע, רושם ביומן ושולח ללקוח אישור במייל או ב־SMS.</p></div>
+        <div class="faq__a"><p>כן, כחלק מההתקנה: מחברים אותו ליומן או למערכת שאתם כבר עובדים איתה. הוא בודק מה באמת פנוי, קובע, רושם ביומן ושולח ללקוח אישור במייל או ב־SMS.</p></div>
       </details>
       <details class="faq__item">
         <summary class="faq__q"><span class="faq__q-text">יש גם צ'אט לאתר?</span><span class="faq__icon" aria-hidden="true"></span></summary>
@@ -4259,7 +4331,7 @@ html:not(.js) .chat { display: none !important; }
     <header class="section__head contact__head">
       <p class="contact__eyebrow">ככה אנחנו עובדים</p>
       <h2 id="contact-title" class="h2">חייגו עכשיו לסוכן שלנו.</h2>
-      <p class="lead">הוא יענה לכם, יספר מה הוא יודע לעשות, ויקבע לכם שיחת ייעוץ בחינם. הסוכן שעונה לכם הוא בדיוק מה שהלקוחות שלכם יקבלו.</p>
+      <p class="lead">הוא יענה לכם, יספר מה הוא יודע לעשות, ויקבע לכם שיחת ייעוץ בחינם. ככה הוא נשמע ומדבר. את היומן והשירותים שלכם מחברים אליו בהתקנה.</p>
     </header>
 
     <a class="contact__phone" href="tel:+972772223836" aria-label="חייגו לסוכן שלנו 077-222-3836">
@@ -4314,31 +4386,33 @@ html:not(.js) .chat { display: none !important; }
   </footer>
 
   <div class="chat" id="chat">
-    <button class="chat__fab" type="button" aria-expanded="false" aria-controls="chat-panel">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 4.5h14a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-7.5L7 20.5V17H5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M8.5 10.75h.01M12 10.75h.01M15.5 10.75h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <button class="chat__fab" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="צ'אט עם הסוכן">
+      <span class="chat__orb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       <span class="chat__fab-text">צ'אט עם הסוכן</span>
     </button>
-    <section class="chat__panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+    <div class="chat__shade" aria-hidden="true"></div>
+    <section class="chat__panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" tabindex="-1" hidden>
       <header class="chat__head">
-        <span class="chat__avatar" aria-hidden="true"><svg viewBox="0 0 40 24" width="28" height="18"><path d="M2 12h5l3-7 5 14 5-17 5 17 4-10 3 3h6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <div class="chat__who"><h2 id="chat-title" class="chat__title">הסוכן של MKAI</h2><p class="chat__status"><span class="chat__dot" aria-hidden="true"></span>עונה עכשיו</p></div>
-        <button class="chat__close" type="button" aria-label="סגירת הצ'אט"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <span class="chat__orb chat__orb--lg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="chat__who"><h2 id="chat-title" class="chat__title">הסוכן של MKAI</h2><p class="chat__status"><span class="chat__dot" aria-hidden="true"></span><span>סוכן AI, עונה בכל שעה</span></p></div>
+        <button class="chat__icon chat__new" type="button" aria-label="שיחה חדשה" title="שיחה חדשה" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4.5v4h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="chat__icon chat__close" type="button" aria-label="סגירת הצ'אט"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </header>
-      <div class="chat__log" role="log" aria-live="polite"></div>
-      <div class="chat__quick"></div>
+      <div class="chat__log" role="log" aria-live="polite" tabindex="0" aria-label="השיחה"></div>
+      <div class="chat__quick" role="group" aria-label="שאלות נפוצות"></div>
       <form class="chat__form" autocomplete="off">
         <label class="visually-hidden" for="chat-input">ההודעה שלכם</label>
-        <input class="chat__input" id="chat-input" type="text" maxlength="700" placeholder="כתבו לסוכן...">
-        <button class="chat__send" type="submit" aria-label="שליחה"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 12 4 4l3 8-3 8z" fill="currentColor" transform="rotate(180 12 12)"/></svg></button>
+        <input class="chat__input" id="chat-input" type="text" maxlength="700" enterkeyhint="send" placeholder="שאלו כל דבר על הסוכן">
+        <button class="chat__send" type="submit" aria-label="שליחה"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </form>
-      <p class="chat__note">זה סוכן AI. אל תשתפו פרטים רגישים.</p>
+      <p class="chat__note">עונה סוכן AI. אל תכתבו פרטים אישיים. <a href="privacy.html">פרטיות</a></p>
     </section>
   </div>
 
-  <script src="vendor/gsap.min.js?v=d6f8cb19bb" defer></script>
-  <script src="vendor/ScrollTrigger.min.js?v=d6f8cb19bb" defer></script>
-  <script src="vendor/SplitText.min.js?v=d6f8cb19bb" defer></script>
-  <script src="vendor/lenis.min.js?v=d6f8cb19bb" defer></script>
-  <script type="module" src="js/main.js?v=d6f8cb19bb"></script>
+  <script src="vendor/gsap.min.js?v=91aeb0217e" defer></script>
+  <script src="vendor/ScrollTrigger.min.js?v=91aeb0217e" defer></script>
+  <script src="vendor/SplitText.min.js?v=91aeb0217e" defer></script>
+  <script src="vendor/lenis.min.js?v=91aeb0217e" defer></script>
+  <script type="module" src="js/main.js?v=91aeb0217e"></script>
 </body>
 </html>

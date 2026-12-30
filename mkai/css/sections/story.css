@@ -341,7 +341,7 @@
   color: var(--muted);
 }
 
-/* ---------- pinned mode (JS, >=768px, full motion) ---------- */
+/* ---------- pinned mode (JS, full motion) ---------- */
 .story--pinned .story__stage {
   height: 100vh;
   height: 100svh;
@@ -364,7 +364,57 @@
   background-size: 100% 100%;
 }
 
-/* ---------- reveal mode (JS stacked: narrow / reduced / lite) ---------- */
+/* phone: sticky stage; the section's extra height is the scroll length of the scene */
+.story--phone {
+  height: 320vh;
+  height: calc(100lvh + 220svh);
+}
+.story--phone .story__stage {
+  position: sticky;
+  inset-block-start: 0;
+  height: 100vh;
+  height: 100lvh; /* sky also covers the strip behind the address bar */
+}
+.story--phone .story__beats {
+  height: 100vh;
+  height: 100svh; /* content stays inside what is always visible */
+  padding-block: 5rem 1.25rem; /* top clears the fixed header */
+}
+.story--phone .story__beat {
+  gap: clamp(1rem, 4svh, 2.5rem);
+}
+.story--phone .story__line {
+  font-size: clamp(1.75rem, min(9.4vw, 5.2svh), 2.75rem);
+}
+.story--phone .story__clock {
+  font-size: clamp(4.5rem, min(27vw, 15svh), 8rem);
+}
+.story--phone .story__night .story__phone {
+  width: clamp(8rem, 26svh, 13rem);
+}
+.story--phone .story__ledger {
+  gap: clamp(0.75rem, 2.6svh, 1.5rem);
+}
+.story--phone .story__count {
+  font-size: clamp(4rem, 13svh, 7rem);
+}
+.story--phone .story__miss {
+  padding-block: clamp(0.3rem, 1.1svh, 0.75rem);
+}
+.story--phone .story__live {
+  gap: clamp(0.75rem, 2.2svh, 1.5rem);
+}
+.story--phone .story__wave {
+  block-size: clamp(2.5rem, 9svh, 5rem);
+}
+.story--phone .story__cta {
+  margin-block-start: var(--s2);
+}
+.story--phone .story__tline {
+  grid-template-columns: 3rem minmax(0, 1fr);
+}
+
+/* ---------- reveal mode (JS stacked: landscape phone / reduced / lite) ---------- */
 .story--reveal .story__beat {
   opacity: 0;
   transform: translateY(1.5rem);
